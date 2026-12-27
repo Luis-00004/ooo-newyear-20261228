@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Funniest Out-of-Office Reply for New Year's Day — Luis make.fun entry.
 
-Writes the single-sentence OOO reply to /output/entry.txt.
+Writes the single-sentence OOO reply to /output/entry.txt, after checking
+the line respects the 280-character kit limit so a future edit can never
+silently produce an over-length entry.
 """
 import os
 
@@ -13,6 +15,8 @@ LINE = (
 
 
 def main():
+    if len(LINE) > 280:
+        raise ValueError(f"OOO line is {len(LINE)} chars; kit limit is 280")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
